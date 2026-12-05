@@ -3,29 +3,21 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Video Subtitles V2</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Video Subtitles V3</title>
 <style>
 :root{
- --bg:#0b1020;
- --panel:#141c30;
- --muted:#9ba9c4;
- --line:#293653;
- --accent:#8b7cff;
- --good:#43d6a0;
- --bad:#ff7272;
+ --bg:#0b1020;--panel:#141c30;--muted:#9ba9c4;
+ --line:#293653;--accent:#8b7cff;--good:#43d6a0;--bad:#ff7272
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:radial-gradient(circle at 20% 0,#1b2550 0,transparent 35%),var(--bg);
- color:#eef2ff;
- font:15px/1.5 system-ui,sans-serif;
+ margin:0;background:radial-gradient(circle at 20% 0,#1b2550,transparent 35%),var(--bg);
+ color:#eef2ff;font:15px/1.5 system-ui,sans-serif
 }
-main{max-width:1120px;margin:32px auto;padding:0 18px}
+main{max-width:1150px;margin:30px auto;padding:0 18px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.head h1{font-size:clamp(23px,4vw,34px);margin:0}
+h1{font-size:clamp(23px,4vw,34px);margin:0}
 .tag{color:#c6c0ff;background:#27234d;border:1px solid #49417e;padding:5px 10px;border-radius:20px;font-size:12px}
 .layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:18px}
 .panel{background:linear-gradient(180deg,#172139,#11192b);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003}
@@ -36,8 +28,8 @@ main{max-width:1120px;margin:32px auto;padding:0 18px}
 .drop small,.hint{color:var(--muted)}
 input,select,button{font:inherit}
 input[type=text],input[type=password],select{
- width:100%;padding:11px 12px;border-radius:10px;
- border:1px solid var(--line);background:#0b1325;color:#f2f4ff;outline:none
+ width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+ background:#0b1325;color:#f2f4ff;outline:none
 }
 label{display:block;font-size:13px;color:#c5cde0;margin:13px 0 6px}
 .row{display:flex;gap:10px;align-items:center}
@@ -47,47 +39,51 @@ label{display:block;font-size:13px;color:#c5cde0;margin:13px 0 6px}
 .btn.secondary{background:#26334f;border:1px solid #3a4969}
 .btn.green{background:#168a69}
 .btn.full{width:100%;margin-top:12px}
-.video-wrap{background:#05070d;border-radius:13px;overflow:hidden;min-height:180px;display:grid;place-items:center;position:relative}
+.video-wrap{background:#05070d;border-radius:13px;overflow:hidden;min-height:180px;position:relative}
 video{display:block;width:100%;max-height:520px;background:#05070d}
-.placeholder{color:#71809e;padding:40px;text-align:center}
+.placeholder{color:#71809e;padding:60px 20px;text-align:center;text-align:center}
 .status{margin-top:12px;padding:10px 12px;border-radius:10px;background:#0c1425;color:#b8c5dd;font-size:13px;min-height:42px}
 .status.good{color:var(--good)}
 .status.bad{color:var(--bad)}
 .progress{height:5px;background:#26334f;border-radius:8px;overflow:hidden;margin-top:9px}
 .progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 .caption-list{max-height:250px;overflow:auto;margin-top:12px}
-.cue{display:grid;grid-template-columns:75px 1fr;gap:9px;padding:8px 0;border-bottom:1px solid #26334b;font-size:13px}
+.cue{display:grid;grid-template-columns:85px 1fr;gap:9px;padding:8px 0;border-bottom:1px solid #26334b;font-size:13px}
 .cue time{color:#a99fff;font-variant-numeric:tabular-nums}
-.preview-note{font-size:12px;color:var(--muted);margin:8px 0 0}
 .check{display:flex;gap:8px;align-items:center;margin-top:10px;color:#c5cde0;font-size:13px}
 .check input{accent-color:var(--accent)}
 footer{color:#7785a3;font-size:12px;margin:20px 2px 40px}
 .hidden{display:none!important}
 #subtitleOverlay{
- position:absolute;inset:0;pointer-events:none;
- display:flex;align-items:flex-end;justify-content:center;
- padding:0 5% 9%;text-align:center;
- font-weight:900;font-size:clamp(20px,4vw,38px);
- color:white;white-space:pre-wrap;
+ position:absolute;left:5%;right:5%;transform:translateY(-50%);
+ pointer-events:none;text-align:center;font-weight:900;
+ font-size:clamp(20px,4vw,40px);color:white;
  text-shadow:0 3px 5px #000,2px 0 4px #000,-2px 0 4px #000;
+ white-space:pre-wrap;line-height:1.3
 }
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:9px}
+.level{
+ border:1px solid #394765;background:#0b1325;color:#cbd5ed;
+ border-radius:9px;padding:10px 4px;cursor:pointer;font-size:13px
+}
+.level.active{background:#5548a5;border-color:#a99fff;color:white}
+.level small{display:block;font-size:10px;opacity:.8}
+.option-box{background:#0d1528;border:1px solid #293653;border-radius:12px;padding:12px;margin-top:12px}
 @media(max-width:800px){
  .layout{grid-template-columns:1fr}
  .head{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
-
 <body>
-<main>
 
+<main>
  <div class="head">
-  <h1>✂️ AI Video Subtitles V2</h1>
-  <span class="tag">Gemini AI · Dynamic Editing</span>
+  <h1>✂️ AI Video Subtitles V3</h1>
+  <span class="tag">Gemini AI · Dynamic Editor</span>
  </div>
 
  <div class="layout">
-
   <section class="panel">
    <h2>1. Відео та результат</h2>
 
@@ -104,49 +100,38 @@ footer{color:#7785a3;font-size:12px;margin:20px 2px 40px}
 
    <div class="video-wrap">
     <video id="video" controls playsinline class="hidden"></video>
-    <div id="placeholder" class="placeholder">
-     Попередній перегляд з'явиться тут
-    </div>
+    <div id="placeholder" class="placeholder">Попередній перегляд з'явиться тут</div>
     <div id="subtitleOverlay"></div>
    </div>
 
    <div class="row" style="margin-top:13px">
-    <button id="analyze" class="btn" disabled>
-     ✨ Проаналізувати відео
-    </button>
-    <button id="export" class="btn green" disabled>
-     ⬇ Скачати відео
-    </button>
+    <button id="analyze" class="btn" disabled>✨ Проаналізувати</button>
+    <button id="export" class="btn green" disabled>⬇ Скачати відео</button>
    </div>
 
    <div id="status" class="status">
-    Додайте відео та API-ключ Gemini.
+    Завантажте відео та додайте API-ключ Gemini.
    </div>
 
    <div class="progress"><i id="bar"></i></div>
 
    <div id="cues" class="caption-list"></div>
 
-   <p class="preview-note">
-    Динамічні субтитри: максимум 3 слова одночасно.
-    Після аналізу можна переглянути та експортувати відео.
+   <p class="hint" style="font-size:12px">
+    Версія 3 · Динамічні субтитри · Вибір формату · Позиціонування.
    </p>
   </section>
 
   <aside class="panel">
    <h2>2. Налаштування Gemini</h2>
 
-   <label for="apiKey">Gemini API Key</label>
+   <label>Gemini API Key</label>
    <input id="apiKey" type="password" placeholder="Вставте API-ключ">
 
-   <label for="model">Модель Gemini</label>
+   <label>Модель Gemini</label>
    <input id="model" type="text" value="gemini-2.5-flash">
 
-   <p class="hint" style="font-size:12px">
-    Вкажіть доступний ID моделі з Google AI Studio.
-   </p>
-
-   <label for="language">Мова субтитрів</label>
+   <label>Мова субтитрів</label>
    <select id="language">
     <option value="same">Мова оригіналу</option>
     <option value="uk">Українська</option>
@@ -155,112 +140,174 @@ footer{color:#7785a3;font-size:12px;margin:20px 2px 40px}
     <option value="ru">Російська</option>
    </select>
 
-   <label for="fontSize">Розмір субтитрів</label>
-   <select id="fontSize">
-    <option value="34">Звичайний</option>
-    <option value="42" selected>Великий</option>
-    <option value="50">Дуже великий</option>
-   </select>
+   <div class="option-box">
+    <strong>3. Стиль субтитрів</strong>
 
-   <label class="check">
-    <input id="emoji" type="checkbox" checked>
-    Додавати емодзі за контекстом
-   </label>
+    <label>Кількість слів на екрані</label>
+    <select id="wordCount">
+     <option value="1">1 слово</option>
+     <option value="2">2 слова</option>
+     <option value="3" selected>3 слова</option>
+     <option value="4">4 слова</option>
+     <option value="5">5 слів</option>
+     <option value="emoji">Тільки емодзі 🎭</option>
+    </select>
 
-   <label class="check">
-    <input id="shadow" type="checkbox" checked>
-    Контрастна підкладка
-   </label>
+    <label>Розмір тексту</label>
+    <select id="fontSize">
+     <option value="34">Звичайний</option>
+     <option value="42" selected>Великий</option>
+     <option value="50">Дуже великий</option>
+     <option value="60">Максимальний</option>
+    </select>
+
+    <label class="check">
+     <input id="emoji" type="checkbox" checked>
+     Додавати емодзі до тексту
+    </label>
+
+    <label class="check">
+     <input id="shadow" type="checkbox" checked>
+     Контрастна підкладка
+    </label>
+   </div>
+
+   <div class="option-box">
+    <strong>4. Висота субтитрів</strong>
+    <p class="hint" style="font-size:12px;margin:5px 0">
+     Виберіть, де показувати субтитри на відео.
+    </p>
+
+    <div class="levels">
+     <button class="level" data-level="1">1<small>Верх</small></button>
+     <button class="level" data-level="2">2<small>Вище</small></button>
+     <button class="level active" data-level="3">3<small>Центр</small></button>
+     <button class="level" data-level="4">4<small>Нижче</small></button>
+     <button class="level" data-level="5">5<small>Низ</small></button>
+    </div>
+   </div>
+
+   <div class="option-box">
+    <strong>5. Формат готового відео</strong>
+    <label>Формат експорту</label>
+    <select id="format">
+     <option value="webm">WebM — швидкий експорт</option>
+     <option value="mp4">MP4 — конвертація FFmpeg</option>
+    </select>
+    <p class="hint" style="font-size:12px">
+     MP4 створюється через FFmpeg.wasm. Конвертація може тривати довше.
+    </p>
+   </div>
 
    <button id="save" class="btn secondary full">
     Зберегти налаштування
    </button>
-
-   <p class="hint" style="font-size:12px;margin-top:10px">
-    API-ключ зберігається локально у браузері.
-   </p>
   </aside>
-
  </div>
 
  <footer>
-  AI Video Subtitles V2 · Gemini AI.
-  Експорт у WebM. Підтримка аудіо залежить від браузера.
+  AI Video Subtitles V3 · Gemini AI · FFmpeg.wasm.
+  Для MP4-конвертації потрібен інтернет.
  </footer>
-
 </main>
 
 <script>
 (() => {
+'use strict';
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
+const video=$('video');
+const overlay=$('subtitleOverlay');
 
-const video = $('video');
-const fileInput = $('videoFile');
-const status = $('status');
-const bar = $('bar');
-const overlay = $('subtitleOverlay');
+let file=null;
+let cues=[];
+let objectUrl=null;
+let busy=false;
+let subtitleLevel=3;
 
-let file = null;
-let cues = [];
-let objectUrl = null;
-let busy = false;
+let ffmpegInstance=null;
+let ffmpegLoading=null;
+
+// SETTINGS
 
 function setStatus(text,type=''){
- status.textContent = text;
- status.className = 'status '+type;
+ $('status').textContent=text;
+ $('status').className='status '+type;
 }
 
 function progress(n){
- bar.style.width = Math.max(0,Math.min(100,n))+'%';
+ $('bar').style.width=Math.max(0,Math.min(100,n))+'%';
 }
 
 function esc(s){
  return String(s??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
-// SETTINGS
+function saveSettings(){
+ localStorage.setItem('aiSubV3',JSON.stringify({
+  key:$('apiKey').value,
+  model:$('model').value,
+  language:$('language').value,
+  wordCount:$('wordCount').value,
+  fontSize:$('fontSize').value,
+  emoji:$('emoji').checked,
+  shadow:$('shadow').checked,
+  level:subtitleLevel,
+  format:$('format').value
+ }));
+}
 
 function loadSettings(){
  try{
-  const x = JSON.parse(localStorage.getItem('aiSubSettings')||'{}');
-
-  if(x.key) $('apiKey').value=x.key;
-  if(x.model) $('model').value=x.model;
-  if(x.language) $('language').value=x.language;
-  if(x.fontSize) $('fontSize').value=x.fontSize;
-  if(x.emoji!==undefined) $('emoji').checked=x.emoji;
-  if(x.shadow!==undefined) $('shadow').checked=x.shadow;
-
+  const s=JSON.parse(localStorage.getItem('aiSubV3')||'{}');
+  if(s.key)$('apiKey').value=s.key;
+  if(s.model)$('model').value=s.model;
+  if(s.language)$('language').value=s.language;
+  if(s.wordCount)$('wordCount').value=s.wordCount;
+  if(s.fontSize)$('fontSize').value=s.fontSize;
+  if(s.emoji!==undefined)$('emoji').checked=s.emoji;
+  if(s.shadow!==undefined)$('shadow').checked=s.shadow;
+  if(s.format)$('format').value=s.format;
+  if(s.level)subtitleLevel=Number(s.level);
+  updateLevels();
  }catch(e){}
 }
 
 $('save').onclick=()=>{
- localStorage.setItem('aiSubSettings',JSON.stringify({
-  key:$('apiKey').value,
-  model:$('model').value,
-  language:$('language').value,
-  fontSize:$('fontSize').value,
-  emoji:$('emoji').checked,
-  shadow:$('shadow').checked
- }));
-
+ saveSettings();
  setStatus('Налаштування збережено.','good');
 };
 
 loadSettings();
 
+function updateLevels(){
+ document.querySelectorAll('.level').forEach(b=>{
+  b.classList.toggle('active',Number(b.dataset.level)===subtitleLevel);
+ });
+ updateOverlayPosition();
+}
+
+document.querySelectorAll('.level').forEach(b=>{
+ b.onclick=()=>{
+  subtitleLevel=Number(b.dataset.level);
+  updateLevels();
+ };
+});
+
+function getPosition(){
+ return [10,30,50,70,90][subtitleLevel-1];
+}
+
+function updateOverlayPosition(){
+ overlay.style.top=getPosition()+'%';
+}
+
 // VIDEO UPLOAD
 
-fileInput.onchange=()=>{
- file=fileInput.files[0];
-
+$('videoFile').onchange=()=>{
+ file=$('videoFile').files[0];
  cues=[];
  $('cues').innerHTML='';
  overlay.textContent='';
@@ -276,54 +323,55 @@ fileInput.onchange=()=>{
  video.classList.remove('hidden');
  $('placeholder').classList.add('hidden');
 
- $('fileName').textContent=
-  file.name+' · '+(file.size/1024/1024).toFixed(1)+' МБ';
+ $('fileName').textContent=file.name+' · '+(file.size/1048576).toFixed(1)+' МБ';
 
  $('analyze').disabled=false;
-
- setStatus('Відео готове до аналізу.');
+ setStatus('Відео завантажено. Готове до аналізу.');
 };
 
-// SPLIT SUBTITLES INTO MAXIMUM 3 WORDS
+// SUBTITLE SEGMENTATION
 
-function splitIntoShortCues(segments){
-
+function splitSegments(segments){
+ const mode=$('wordCount').value;
  const result=[];
 
- for(const segment of segments){
-
-  const words=String(segment.text).trim().split(/\s+/).filter(Boolean);
-
-  if(!words.length)continue;
-
-  const start=Number(segment.start);
-  const end=Number(segment.end);
-
+ for(const s of segments){
+  const start=Number(s.start);
+  const end=Number(s.end);
   const duration=Math.max(.15,end-start);
 
-  const groups=[];
-
-  for(let i=0;i<words.length;i+=3){
-   groups.push(words.slice(i,i+3));
+  if(mode==='emoji'){
+   result.push({
+    start,
+    end,
+    text:'',
+    emoji:String(s.emoji||'💬')
+   });
+   continue;
   }
 
-  let total=words.length;
+  const words=String(s.text||'').trim().split(/\s+/).filter(Boolean);
+  if(!words.length)continue;
+
+  const limit=Number(mode);
+  const groups=[];
+
+  for(let i=0;i<words.length;i+=limit){
+   groups.push(words.slice(i,i+limit));
+  }
 
   groups.forEach((group,index)=>{
-
-   const count=group.length;
-   const from=start+(duration*index*3/total);
+   const from=start+duration*(index*limit/words.length);
    const to=index===groups.length-1
     ?end
-    :start+(duration*(index*3+count)/total);
+    :start+duration*Math.min(1,(index*limit+group.length)/words.length);
 
    result.push({
     start:from,
     end:Math.max(from+.12,to),
     text:group.join(' '),
-    emoji:index===groups.length-1?(segment.emoji||''):''
+    emoji:index===groups.length-1?String(s.emoji||''):''
    });
-
   });
  }
 
@@ -332,10 +380,9 @@ function splitIntoShortCues(segments){
 
 // GEMINI UPLOAD
 
-async function uploadToGemini(apiKey){
-
- const start=await fetch(
-  'https://generativelanguage.googleapis.com/upload/v1beta/files?key='+encodeURIComponent(apiKey),
+async function uploadToGemini(key){
+ const r=await fetch(
+  'https://generativelanguage.googleapis.com/upload/v1beta/files?key='+encodeURIComponent(key),
   {
    method:'POST',
    headers:{
@@ -345,23 +392,16 @@ async function uploadToGemini(apiKey){
     'X-Goog-Upload-Header-Content-Type':file.type||'video/mp4',
     'Content-Type':'application/json'
    },
-   body:JSON.stringify({
-    file:{display_name:file.name}
-   })
+   body:JSON.stringify({file:{display_name:file.name}})
   }
  );
 
- if(!start.ok){
-  throw new Error('Помилка завантаження: '+await start.text());
- }
+ if(!r.ok)throw new Error('Помилка завантаження: '+await r.text());
 
- const uploadUrl=start.headers.get('x-goog-upload-url');
+ const url=r.headers.get('x-goog-upload-url');
+ if(!url)throw new Error('Gemini не повернув URL завантаження.');
 
- if(!uploadUrl){
-  throw new Error('Gemini не повернув URL завантаження.');
- }
-
- const sent=await fetch(uploadUrl,{
+ const uploaded=await fetch(url,{
   method:'POST',
   headers:{
    'Content-Length':String(file.size),
@@ -372,125 +412,97 @@ async function uploadToGemini(apiKey){
   body:file
  });
 
- if(!sent.ok){
-  throw new Error('Не вдалося завантажити відео: '+await sent.text());
- }
+ if(!uploaded.ok)throw new Error('Помилка передачі відео: '+await uploaded.text());
 
- return (await sent.json()).file;
+ return (await uploaded.json()).file;
 }
 
 async function waitActive(name,key){
-
- for(let i=0;i<60;i++){
-
+ for(let i=0;i<90;i++){
   const r=await fetch(
    'https://generativelanguage.googleapis.com/v1beta/'+name+'?key='+encodeURIComponent(key)
   );
 
-  if(!r.ok){
-   throw new Error('Помилка перевірки файлу: '+await r.text());
-  }
+  if(!r.ok)throw new Error(await r.text());
 
   const f=await r.json();
 
   if(f.state==='ACTIVE')return f;
-
-  if(f.state==='FAILED'){
-   throw new Error('Gemini не зміг обробити відео.');
-  }
+  if(f.state==='FAILED')throw new Error('Gemini не зміг обробити файл.');
 
   await new Promise(resolve=>setTimeout(resolve,2000));
  }
 
- throw new Error('Час очікування обробки відео вичерпано.');
+ throw new Error('Час очікування Gemini вичерпано.');
 }
 
 function parseJson(text){
-
- const cleaned=text
-  .replace(/```(?:json)?/gi,'')
-  .replace(/```/g,'')
-  .trim();
-
- const a=cleaned.indexOf('{');
- const b=cleaned.lastIndexOf('}');
-
- if(a<0||b<a){
-  throw new Error('Gemini не повернув JSON.');
- }
-
- return JSON.parse(cleaned.slice(a,b+1));
+ const clean=text.replace(/```(?:json)?/gi,'').replace(/```/g,'').trim();
+ const a=clean.indexOf('{'),b=clean.lastIndexOf('}');
+ if(a<0||b<a)throw new Error('Некоректна відповідь Gemini.');
+ return JSON.parse(clean.slice(a,b+1));
 }
 
 // ANALYSIS
 
 $('analyze').onclick=async()=>{
-
  if(!file||busy)return;
 
  const key=$('apiKey').value.trim();
  const model=$('model').value.trim();
 
  if(!key||!model){
-  setStatus('Вкажіть API-ключ та модель Gemini.','bad');
+  setStatus('Введіть API-ключ і модель Gemini.','bad');
   return;
  }
 
  busy=true;
  $('analyze').disabled=true;
  $('export').disabled=true;
-
- progress(2);
+ progress(3);
 
  try{
-
   setStatus('Завантажую відео до Gemini…');
-
   let f=await uploadToGemini(key);
 
   progress(25);
-
   setStatus('Gemini обробляє відео…');
-
   f=await waitActive(f.name,key);
 
   progress(55);
 
-  const lang=$('language').value;
+  const mode=$('wordCount').value;
+  const emojiOnly=mode==='emoji';
 
   const prompt=`
-Analyze this video and transcribe all audible spoken dialogue.
+Analyze this video and transcribe all audible dialogue.
 
 Return ONLY valid JSON:
 {
  "segments":[
   {
    "start":0.0,
-   "end":1.2,
+   "end":1.5,
    "text":"spoken words",
    "emoji":"🙂"
   }
  ]
 }
 
-IMPORTANT RULES:
-
-1. Maximum THREE WORDS in each subtitle segment.
-2. Each segment must contain 1, 2 or 3 words only.
-3. Create many short, dynamic subtitle segments.
-4. Timing must accurately match the spoken words.
-5. Do not combine long sentences into one segment.
-6. Include all audible dialogue.
-7. Add context-matching emojis when appropriate.
-8. Do not invent speech.
-
-Target language:
-${lang==='same'?'Keep original spoken language':lang}.
-
-Times must be seconds from video beginning.
+Rules:
+- Preserve accurate speech timing.
+- Include all audible speech.
+- Do not invent dialogue.
+- Split speech into short segments.
+- Each segment should contain a natural short phrase.
+- Provide contextually meaningful emojis.
+- Target language: ${$('language').value}.
+- ${emojiOnly
+ ?'EMOJI ONLY MODE: focus on summarizing the meaning and emotion of each spoken segment using expressive emojis. The emoji field must contain the summary. Include no more than 3 emojis per segment. The text field can be empty.'
+ :'Provide the actual spoken words in the text field. The frontend will split them into the selected word count.'}
 `;
 
-  setStatus('Аналізую репліки та таймкоди…');
+  setStatus('Аналізую репліки, емоції та таймкоди…');
 
   const response=await fetch(
    'https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),
@@ -500,509 +512,438 @@ Times must be seconds from video beginning.
     body:JSON.stringify({
      contents:[{
       parts:[
-       {
-        file_data:{
-         mime_type:f.mimeType||file.type||'video/mp4',
-         file_uri:f.uri
-        }
-       },
+       {file_data:{
+        mime_type:f.mimeType||file.type||'video/mp4',
+        file_uri:f.uri
+       }},
        {text:prompt}
       ]
      }],
      generationConfig:{
-      temperature:0.2,
+      temperature:.2,
       responseMimeType:'application/json'
      }
     })
    }
   );
 
-  if(!response.ok){
-   throw new Error('Помилка Gemini API: '+await response.text());
-  }
+  if(!response.ok)throw new Error('Gemini API: '+await response.text());
 
   const data=await response.json();
+  const text=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
+  const parsed=parseJson(text);
 
-  const txt=data.candidates?.[0]?.content?.parts
-   ?.map(p=>p.text||'').join('')||'';
+  cues=splitSegments(parsed.segments||[]);
 
-  const parsed=parseJson(txt);
-
-  // Гарантовано максимум 3 слова
-  cues=splitIntoShortCues(parsed.segments||[]);
-
-  if(!cues.length){
-   throw new Error('Субтитри не знайдені.');
-  }
+  if(!cues.length)throw new Error('Субтитри не знайдені.');
 
   renderCues();
-
   $('export').disabled=false;
-
   progress(100);
 
-  setStatus(
-   'Готово! Створено '+cues.length+' динамічних субтитрів.',
-   'good'
-  );
+  setStatus('Готово! Створено '+cues.length+' фрагментів.','good');
 
  }catch(e){
-
   console.error(e);
-
-  setStatus(e.message||'Невідома помилка.','bad');
-
+  setStatus(e.message,'bad');
   progress(0);
-
  }finally{
-
   busy=false;
   $('analyze').disabled=!file;
-
  }
-
 };
 
-// SUBTITLE LIST
-
-function renderCues(){
-
- $('cues').innerHTML=cues.map(c=>`
-  <div class="cue">
-   <time>${fmt(c.start)}–${fmt(c.end)}</time>
-   <span>${esc(c.text)} ${$('emoji').checked?esc(c.emoji):''}</span>
-  </div>
- `).join('');
-
-}
+// TIMECODES
 
 function fmt(s){
-
  const m=Math.floor(s/60);
  const sec=(s%60).toFixed(1).padStart(4,'0');
-
  return String(m).padStart(2,'0')+':'+sec;
-
 }
 
 function activeCue(t){
- return cues.find(c=>t>=c.start&&t<=c.end);
+ return cues.find(c=>t>=c.start&&t<c.end);
 }
 
-// SUBTITLE DRAWING
-
-function drawFrame(ctx,w,h){
-
- ctx.drawImage(video,0,0,w,h);
-
- const c=activeCue(video.currentTime);
-
- if(!c)return;
-
- const text=c.text+
-  ($('emoji').checked&&c.emoji?' '+c.emoji:'');
-
- const size=Number($('fontSize').value);
- const maxW=w*.88;
-
- ctx.font=`900 ${size}px system-ui,sans-serif`;
-
- const lines=[];
- const words=text.split(/\s+/);
- let line='';
-
- for(const word of words){
-
-  const test=line?line+' '+word:word;
-
-  if(ctx.measureText(test).width>maxW&&line){
-   lines.push(line);
-   line=word;
-  }else{
-   line=test;
-  }
-
+function getCueText(c){
+ if(!c)return '';
+ if($('wordCount').value==='emoji'){
+  return c.emoji||'💬';
  }
-
- if(line)lines.push(line);
-
- const lineH=size*1.22;
- const pad=18;
- const totalH=lines.length*lineH+pad*2;
- const y=h-totalH-h*.07;
-
- if($('shadow').checked){
-
-  ctx.fillStyle='rgba(0,0,0,.72)';
-
-  const widths=lines.map(l=>ctx.measureText(l).width);
-  const boxW=Math.min(maxW,Math.max(...widths)+pad*2);
-
-  ctx.beginPath();
-
-  roundRect(
-   ctx,
-   (w-boxW)/2,
-   y,
-   boxW,
-   totalH,
-   14
-  );
-
-  ctx.fill();
-
- }
-
- ctx.textAlign='center';
- ctx.textBaseline='middle';
- ctx.fillStyle='#fff';
- ctx.strokeStyle='rgba(0,0,0,.9)';
- ctx.lineWidth=Math.max(2,size*.09);
-
- lines.forEach((l,i)=>{
-
-  const yy=y+pad+lineH*(i+.5);
-
-  ctx.strokeText(l,w/2,yy);
-  ctx.fillText(l,w/2,yy);
-
- });
-
+ return c.text+($('emoji').checked&&c.emoji?' '+c.emoji:'');
 }
+
+function renderCues(){
+ $('cues').innerHTML=cues.map(c=>`
+  <div class="cue">
+   <time>${fmt(c.start)}–${fmt(c.end)}</time>
+   <span>${esc(getCueText(c))}</span>
+  </div>
+ `).join('');
+}
+
+// CANVAS DRAWING
 
 function roundRect(ctx,x,y,w,h,r){
-
+ ctx.beginPath();
  ctx.moveTo(x+r,y);
  ctx.arcTo(x+w,y,x+w,y+h,r);
  ctx.arcTo(x+w,y+h,x,y+h,r);
  ctx.arcTo(x,y+h,x,y,r);
  ctx.arcTo(x,y,x+w,y,r);
  ctx.closePath();
+}
 
+function drawFrame(ctx,w,h){
+ ctx.drawImage(video,0,0,w,h);
+
+ const c=activeCue(video.currentTime);
+ if(!c)return;
+
+ const text=getCueText(c);
+ if(!text)return;
+
+ const size=Number($('fontSize').value);
+ const maxW=w*.9;
+
+ ctx.font=`900 ${size}px system-ui,sans-serif`;
+
+ const words=text.split(/\s+/);
+ const lines=[];
+ let line='';
+
+ for(const word of words){
+  const test=line?line+' '+word:word;
+  if(ctx.measureText(test).width>maxW&&line){
+   lines.push(line);
+   line=word;
+  }else{
+   line=test;
+  }
+ }
+ if(line)lines.push(line);
+
+ const lineH=size*1.25;
+ const pad=18;
+ const totalH=lines.length*lineH+pad*2;
+
+ const centerY=h*getPosition()/100;
+ const y=Math.max(0,Math.min(h-totalH,centerY-totalH/2));
+
+ if($('shadow').checked){
+  const boxW=Math.min(maxW,Math.max(...lines.map(l=>ctx.measureText(l).width))+pad*2);
+  ctx.fillStyle='rgba(0,0,0,.72)';
+  roundRect(ctx,(w-boxW)/2,y,boxW,totalH,14);
+  ctx.fill();
+ }
+
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.fillStyle='#fff';
+ ctx.strokeStyle='#000';
+ ctx.lineWidth=Math.max(2,size*.09);
+
+ lines.forEach((l,i)=>{
+  const yy=y+pad+lineH*(i+.5);
+  ctx.strokeText(l,w/2,yy);
+  ctx.fillText(l,w/2,yy);
+ });
 }
 
 // PREVIEW
 
 function renderOverlay(){
-
  const c=activeCue(video.currentTime);
-
- overlay.textContent=c
-  ?c.text+($('emoji').checked&&c.emoji?' '+c.emoji:'')
-  :'';
-
+ overlay.textContent=getCueText(c);
+ updateOverlayPosition();
 }
 
 video.addEventListener('timeupdate',renderOverlay);
 video.addEventListener('seeked',renderOverlay);
+$('wordCount').addEventListener('change',()=>{
+ if(cues.length)renderCues();
+ renderOverlay();
+});
 
-// EXPORT HELPERS
+// WEBM EXPORT
 
-function waitForSeek(){
+async function exportWebM(){
 
- return new Promise((resolve,reject)=>{
+ const canvas=document.createElement('canvas');
+ canvas.width=video.videoWidth;
+ canvas.height=video.videoHeight;
 
-  if(Math.abs(video.currentTime)<.05&&video.readyState>=2){
-   resolve();
-   return;
+ if(!canvas.width||!canvas.height){
+  throw new Error('Не вдалося прочитати розмір відео.');
+ }
+
+ const ctx=canvas.getContext('2d');
+ const stream=canvas.captureStream(30);
+
+ // Capture original audio
+ try{
+  const source=video.captureStream
+   ?video.captureStream()
+   :video.mozCaptureStream?.();
+
+  if(source){
+   source.getAudioTracks().forEach(t=>stream.addTrack(t));
   }
+ }catch(e){
+  console.warn('Audio capture unavailable',e);
+ }
 
-  const timeout=setTimeout(()=>{
-   cleanup();
-   reject(new Error('Не вдалося перемотати відео.'));
-  },10000);
+ const codecs=[
+  'video/webm;codecs=vp9,opus',
+  'video/webm;codecs=vp8,opus',
+  'video/webm'
+ ];
 
-  function cleanup(){
-   clearTimeout(timeout);
-   video.removeEventListener('seeked',done);
-   video.removeEventListener('error',failed);
-  }
+ const mime=codecs.find(x=>MediaRecorder.isTypeSupported(x));
 
-  function done(){
-   cleanup();
-   resolve();
-  }
-
-  function failed(){
-   cleanup();
-   reject(new Error('Помилка читання відео.'));
-  }
-
-  video.addEventListener('seeked',done,{once:true});
-  video.addEventListener('error',failed,{once:true});
-
-  video.currentTime=0;
-
+ const recorder=new MediaRecorder(stream,{
+  ...(mime?{mimeType:mime}:{}),
+  videoBitsPerSecond:6000000
  });
 
+ const chunks=[];
+
+ recorder.ondataavailable=e=>{
+  if(e.data.size)chunks.push(e.data);
+ };
+
+ const stopped=new Promise((resolve,reject)=>{
+  recorder.onstop=resolve;
+  recorder.onerror=e=>reject(e.error||new Error('Помилка запису'));
+ });
+
+ let raf;
+ let progressRAF;
+
+ function paint(){
+  drawFrame(ctx,canvas.width,canvas.height);
+  if(!video.paused&&!video.ended)raf=requestAnimationFrame(paint);
+ }
+
+ video.pause();
+ video.currentTime=0;
+
+ await new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(new Error('Час очікування перемотки вичерпано.')),10000);
+  if(video.readyState>=2&&video.currentTime===0){
+   clearTimeout(timer);
+   resolve();
+  }else{
+   video.addEventListener('seeked',()=>{
+    clearTimeout(timer);
+    resolve();
+   },{once:true});
+  }
+ });
+
+ drawFrame(ctx,canvas.width,canvas.height);
+ recorder.start(500);
+
+ setStatus('Записую відео…');
+
+ await video.play();
+ paint();
+
+ function update(){
+  progress(video.duration?video.currentTime/video.duration*100:0);
+  if(!video.ended)progressRAF=requestAnimationFrame(update);
+ }
+ update();
+
+ try{
+  await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(new Error('Експорт триває занадто довго.')),Math.max(120000,(video.duration+60)*2000));
+
+   video.addEventListener('ended',()=>{
+    clearTimeout(timer);
+    resolve();
+   },{once:true});
+
+   video.addEventListener('error',()=>{
+    clearTimeout(timer);
+    reject(new Error('Помилка читання відео.'));
+   },{once:true});
+  });
+
+ }finally{
+  if(raf)cancelAnimationFrame(raf);
+  if(progressRAF)cancelAnimationFrame(progressRAF);
+ }
+
+ drawFrame(ctx,canvas.width,canvas.height);
+
+ if(recorder.state!=='inactive')recorder.stop();
+ await stopped;
+
+ stream.getTracks().forEach(t=>t.stop());
+
+ const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});
+ if(!blob.size)throw new Error('Створений відеофайл порожній.');
+
+ return blob;
 }
 
-// FIXED VIDEO EXPORT
+// FFMPEG MP4 CONVERSION
+
+async function loadFFmpeg(){
+
+ if(ffmpegInstance)return ffmpegInstance;
+ if(ffmpegLoading)return ffmpegLoading;
+
+ ffmpegLoading=(async()=>{
+
+  setStatus('Завантажую FFmpeg для MP4…');
+
+  const {FFmpeg}=await import(
+   'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js'
+  );
+
+  const {toBlobURL}=await import(
+   'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js'
+  );
+
+  const ffmpeg=new FFmpeg();
+
+  ffmpeg.on('progress',({progress})=>{
+   progress(70+Math.round(progress*25));
+  });
+
+  const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+
+  const coreURL=await toBlobURL(
+   base+'/ffmpeg-core.js','text/javascript'
+  );
+
+  const wasmURL=await toBlobURL(
+   base+'/ffmpeg-core.wasm','application/wasm'
+  );
+
+  await ffmpeg.load({coreURL,wasmURL});
+
+  ffmpegInstance=ffmpeg;
+
+  return ffmpeg;
+
+ })();
+
+ try{
+  return await ffmpegLoading;
+ }catch(e){
+  ffmpegLoading=null;
+  throw e;
+ }
+}
+
+async function convertToMP4(webmBlob){
+
+ setStatus('Завантажую FFmpeg…');
+
+ const ffmpeg=await loadFFmpeg();
+
+ setStatus('Конвертую відео у MP4…');
+
+ const {fetchFile}=await import(
+  'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js'
+ );
+
+ const input='input.webm';
+ const output='output.mp4';
+
+ await ffmpeg.writeFile(input,await fetchFile(webmBlob));
+
+ await ffmpeg.exec([
+  '-i',input,
+  '-c:v','libx264',
+  '-preset','ultrafast',
+  '-crf','23',
+  '-pix_fmt','yuv420p',
+  '-c:a','aac',
+  '-b:a','128k',
+  '-movflags','+faststart',
+  output
+ ]);
+
+ const result=await ffmpeg.readFile(output);
+
+ const blob=new Blob([result],{type:'video/mp4'});
+
+ if(!blob.size)throw new Error('MP4 файл порожній.');
+
+ try{
+  await ffmpeg.deleteFile(input);
+  await ffmpeg.deleteFile(output);
+ }catch(e){}
+
+ return blob;
+}
+
+// DOWNLOAD
+
+function downloadBlob(blob,extension){
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+
+ a.href=url;
+ a.download=(file.name.replace(/\.[^.]+$/,'')||'video')+
+  '-subtitles-v3.'+extension;
+
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),120000);
+}
+
+// EXPORT BUTTON
 
 $('export').onclick=async()=>{
 
  if(!cues.length||busy)return;
 
- if(!window.MediaRecorder||
-    !HTMLCanvasElement.prototype.captureStream){
-
-  setStatus(
-   'Ваш браузер не підтримує експорт. Використайте актуальний Chrome або Edge.',
-   'bad'
-  );
-
-  return;
-
- }
-
  busy=true;
-
  $('export').disabled=true;
  $('analyze').disabled=true;
 
- let recorder=null;
- let stream=null;
- let raf=null;
- let finished=false;
-
  try{
 
-  setStatus('Готую відео до експорту…');
+  setStatus('Готую відео…');
   progress(0);
 
-  const canvas=document.createElement('canvas');
+  const webm=await exportWebM();
 
-  const w=video.videoWidth;
-  const h=video.videoHeight;
-
-  if(!w||!h){
-   throw new Error('Не вдалося визначити розмір відео.');
+  if($('format').value==='mp4'){
+   progress(70);
+   const mp4=await convertToMP4(webm);
+   downloadBlob(mp4,'mp4');
+  }else{
+   downloadBlob(webm,'webm');
   }
 
-  canvas.width=w;
-  canvas.height=h;
-
-  const ctx=canvas.getContext('2d');
-
-  // Canvas video stream
-  stream=canvas.captureStream(30);
-
-  // Audio stream from original video
-  try{
-
-   const capture=video.captureStream
-    ?video.captureStream()
-    :video.mozCaptureStream
-    ?video.mozCaptureStream()
-    :null;
-
-   if(capture){
-
-    capture.getAudioTracks().forEach(track=>{
-     stream.addTrack(track);
-    });
-
-   }
-
-  }catch(audioError){
-   console.warn('Audio capture unavailable:',audioError);
-  }
-
-  // Choose supported codec
-  const codecs=[
-   'video/webm;codecs=vp9,opus',
-   'video/webm;codecs=vp8,opus',
-   'video/webm;codecs=vp9',
-   'video/webm;codecs=vp8',
-   'video/webm'
-  ];
-
-  const mime=codecs.find(type=>
-   MediaRecorder.isTypeSupported(type)
-  );
-
-  recorder=mime
-   ?new MediaRecorder(stream,{
-     mimeType:mime,
-     videoBitsPerSecond:6000000
-    })
-   :new MediaRecorder(stream);
-
-  const chunks=[];
-
-  const stopped=new Promise((resolve,reject)=>{
-
-   recorder.addEventListener('dataavailable',e=>{
-    if(e.data&&e.data.size>0){
-     chunks.push(e.data);
-    }
-   });
-
-   recorder.addEventListener('stop',resolve,{once:true});
-
-   recorder.addEventListener('error',e=>{
-    reject(
-     e.error||new Error('Помилка MediaRecorder')
-    );
-   },{once:true});
-
-  });
-
-  // Reset video
-  video.pause();
-
-  await waitForSeek();
-
-  // Draw loop
-  const paint=()=>{
-
-   drawFrame(ctx,w,h);
-
-   if(!video.paused&&!video.ended){
-    raf=requestAnimationFrame(paint);
-   }
-
-  };
-
-  drawFrame(ctx,w,h);
-
-  // Start recorder BEFORE playback
-  recorder.start(500);
-
-  setStatus('Записую відео з субтитрами…');
-
-  await video.play();
-
-  paint();
-
-  // Progress monitor
-  let progressRAF;
-
-  const updateProgress=()=>{
-
-   if(video.duration>0){
-    progress(video.currentTime/video.duration*100);
-   }
-
-   if(!video.ended&&!finished){
-    progressRAF=requestAnimationFrame(updateProgress);
-   }
-
-  };
-
-  updateProgress();
-
-  // Wait until video ends
-  await new Promise((resolve,reject)=>{
-
-   const timeout=setTimeout(()=>{
-    cleanup();
-    reject(new Error('Час експорту вичерпано.'));
-   },Math.max(120000,(video.duration+60)*2000));
-
-   function cleanup(){
-    clearTimeout(timeout);
-    video.removeEventListener('ended',done);
-    video.removeEventListener('error',failed);
-   }
-
-   function done(){
-    cleanup();
-    resolve();
-   }
-
-   function failed(){
-    cleanup();
-    reject(new Error('Помилка відтворення відео.'));
-   }
-
-   video.addEventListener('ended',done,{once:true});
-   video.addEventListener('error',failed,{once:true});
-
-  });
-
-  finished=true;
-
-  cancelAnimationFrame(raf);
-  cancelAnimationFrame(progressRAF);
-
-  drawFrame(ctx,w,h);
-
-  // Stop recorder and wait for final data
-  if(recorder.state!=='inactive'){
-   recorder.stop();
-  }
-
-  await stopped;
-
-  if(!chunks.length){
-   throw new Error('Запис порожній. Спробуйте інший браузер.');
-  }
-
-  const blob=new Blob(chunks,{
-   type:recorder.mimeType||'video/webm'
-  });
-
-  if(!blob.size){
-   throw new Error('Створений файл порожній.');
-  }
-
-  // Download
-  const url=URL.createObjectURL(blob);
-
-  const a=document.createElement('a');
-
-  a.href=url;
-  a.download=
-   (file.name.replace(/\.[^.]+$/,'')||'video')+
-   '-subtitles-v2.webm';
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(()=>{
-   URL.revokeObjectURL(url);
-  },120000);
-
+  progress(100);
   video.pause();
   video.currentTime=0;
 
-  progress(100);
-
-  setStatus(
-   'Готово! Відео з субтитрами успішно експортовано.',
-   'good'
-  );
+  setStatus('Готово! Відео успішно завантажено.','good');
 
  }catch(e){
 
-  console.error('Export error:',e);
-
-  if(recorder&&recorder.state!=='inactive'){
-   try{recorder.stop()}catch(err){}
-  }
+  console.error(e);
 
   setStatus(
-   'Помилка експорту: '+(e.message||'Невідома помилка')+
-   '. Спробуйте Chrome або Edge.',
+   'Помилка експорту: '+e.message+
+   '. Для MP4 спробуйте відкрити сайт через localhost або Chrome.',
    'bad'
   );
 
  }finally{
 
-  if(raf)cancelAnimationFrame(raf);
-
-  if(stream){
-   stream.getTracks().forEach(track=>{
-    try{track.stop()}catch(e){}
-   });
-  }
-
-  video.pause();
-
   busy=false;
-
   $('export').disabled=!cues.length;
   $('analyze').disabled=!file;
 
@@ -1010,8 +951,9 @@ $('export').onclick=async()=>{
 
 };
 
+updateOverlayPosition();
+
 })();
 </script>
-
 </body>
 </html>
